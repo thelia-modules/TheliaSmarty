@@ -663,7 +663,15 @@ class DataAccessFunctions extends AbstractSmartyPlugin
         $out = null;
 
         if (\array_key_exists($cacheKey, self::$dataAccessCache)) {
-            return self::$dataAccessCache[$cacheKey];
+            $out = self::$dataAccessCache[$cacheKey];
+
+            if (!empty($params['out'])) {
+                $smarty->assign($params['out'], $out);
+
+                return $out !== null ? true : false;
+            }
+
+            return $out;
         }
 
         if ($key !== null && $id !== null) {
