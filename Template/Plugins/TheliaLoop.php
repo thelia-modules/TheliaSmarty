@@ -132,6 +132,12 @@ class TheliaLoop extends AbstractSmartyPlugin
             );
         }
 
+        // The type may be written with underscores, as in {loop}. A loop that is declared with
+        // underscores keeps its own name.
+        if (!isset($this->loopDefinition[strtolower($type)])) {
+            $params['type'] = str_replace('_', '-', $type);
+        }
+
         try {
             $loop = $this->createLoopInstance($params);
 
